@@ -1,6 +1,6 @@
-🎓 Student Performance Prediction using MLOps
+Student Performance Prediction using MLOps
 
-📌 Project Overview
+ Project Overview
 
 This project focuses on predicting student academic performance using Machine Learning and implementing MLOps practices to manage the machine learning lifecycle.
 
@@ -8,7 +8,7 @@ The project uses student demographic information, parental education, lunch type
 
 It demonstrates how machine learning models can be trained, evaluated, version-controlled, and tracked using MLOps tools.
 
-🎯 Project Objectives
+ Project Objectives
 
 - Develop a Machine Learning model to predict student performance.
 - Implement Git and GitHub for source code version control.
@@ -19,7 +19,7 @@ It demonstrates how machine learning models can be trained, evaluated, version-c
 - Track experiments and compare model performance using MLflow.
 - Understand collaborative development using GitHub Pull Requests.
 
-📊 Dataset Information
+Dataset Information
 
 Dataset Name: Students Performance Dataset
 
@@ -49,7 +49,7 @@ Writing Score
 
 The model predicts the student's writing score based on the remaining seven features.
 
-🛠️ Technologies Used
+ Technologies Used
 
 - Python
 - Pandas
@@ -61,7 +61,7 @@ The model predicts the student's writing score based on the remaining seven feat
 - Joblib
 
 
-🤖 Machine Learning Algorithm
+ Machine Learning Algorithm
 
 Random Forest Regressor
 
@@ -69,7 +69,7 @@ Random Forest Regression is used to predict students' writing scores using demog
 
 Different hyperparameter configurations will be tested to identify the best-performing model.
 
-📈 MLOps Implementation
+MLOps Implementation
 
 MLOps Component| Technology
 Source Code Version Control| Git & GitHub
@@ -80,7 +80,7 @@ Model Versioning| Joblib & Git Tags
 Experiment Tracking| MLflow
 Model Evaluation| Scikit-learn Metrics
 
-📁 Project Structure
+Project Structure
 
 Student-Performance-MLOps/
 │
@@ -99,7 +99,7 @@ Student-Performance-MLOps/
 ├── requirements.txt
 └── .gitignore
 
-📊 Model Evaluation Metrics
+ Model Evaluation Metrics
 
 The trained models will be evaluated using:
 
@@ -109,7 +109,7 @@ The trained models will be evaluated using:
 
 Different model versions will be compared based on their evaluation results.
 
-🚀 Expected Outcomes
+ Expected Outcomes
 
 - Successful implementation of a machine learning pipeline.
 - Version-controlled source code and dataset.
@@ -118,7 +118,7 @@ Different model versions will be compared based on their evaluation results.
 - Practical understanding of MLOps workflows.
 - Collaborative development using GitHub.
 
-⚠️ Limitations
+ Limitations
 
 This project is developed for academic and educational purposes. The predictions are based on the supplied dataset and should not be used for real-world educational decisions.
 
