@@ -80,26 +80,6 @@ Model Versioning| Joblib & Git Tags
 Experiment Tracking| MLflow
 Model Evaluation| Scikit-learn Metrics
 
-Project Structure
-
-Student-Performance-MLOps/
-│
-├── dataset/
-│   └── StudentsPerformance.csv
-│
-├── src/
-│   ├── preprocessing.py
-│   └── train.py
-│
-├── models/
-│
-├── experiments/
-│
-├── README.md
-├── requirements.txt
-└── .gitignore
-
- Model Evaluation Metrics
 
 The trained models will be evaluated using:
 
