@@ -39,45 +39,99 @@ The training script uses a 80/20 train/test split with a fixed random seed. Cate
 - Joblib
 - Git and GitHub
 
-## 4. Project structure
+## 4. Project Structure
+
+The project is organized into the following directory structure:
+
+```text
 student-performance-mlops/
+│
 ├── data/
 │   └── StudentsPerformance.csv
-├── models/                         # Generated model and metrics are saved here
-├── mlruns/                         # Local MLflow tracking data (generated)
+│
+├── models/
+│   └── Generated model and metrics
+│
+├── mlruns/
+│   └── MLflow tracking data (generated)
+│
 ├── src/
-│   ├── train.py                    # Train, compare, evaluate, log and save models
-│   └── predict.py                  # Load saved model and predict a writing score
+│   ├── train.py
+│   └── predict.py
+│
 ├── .gitignore
 ├── requirements.txt
 └── README.md
+```
 
-## 5. Setup
-Open a terminal in the project folder.
-Windows
-py -m venv .venv
+## 5. Installation and Setup
+
+Follow these steps to set up the project locally.
+
+**Step 1: Clone the repository**
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+**Step 2: Navigate to the project directory**
+
+```bash
+cd student-performance-mlops
+```
+
+**Step 3: Create a virtual environment**
+
+For Windows:
+
+```bash
+python -m venv .venv
+```
+
+**Step 4: Activate the virtual environment**
+
+```bash
 .venv\Scripts\activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-macOS/Linux
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+```
 
-## 6. Train and compare models
-Run:
+**Step 5: Install the required dependencies**
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## 6. Model Training and Experiment Tracking
+
+Run the following command to train the machine learning model:
+
+```bash
 python src/train.py
-The script trains three Random Forest configurations on the same train/test split. It logs each run's hyperparameters and evaluation metrics to MLflow, selects the configuration with the lowest test MAE, and saves the best fitted pipeline.
+```
 
-Generated outputs:
-- models/student_performance_model.joblib — best fitted preprocessing + model pipeline.
-- models/best_metrics.json — test metrics and best hyperparameters.
-- mlruns/ — local MLflow experiment records and artifacts.
-Metrics:
-- MAE: average absolute prediction error, in writing-score points.
-- RMSE: square root of mean squared error; larger errors are penalized more.
-- R²: proportion of target variance explained by the model. A value closer to 1 is generally better; it can be negative.
+The training script performs the following operations:
+
+- Loads and preprocesses the student performance dataset.
+- Trains three Random Forest Regressor configurations.
+- Evaluates each model using MAE, RMSE and R² Score.
+- Logs hyperparameters, evaluation metrics and model artifacts using MLflow.
+- Identifies the best-performing configuration based on the lowest MAE.
+- Saves the best trained pipeline using Joblib.
+
+**View experiments using MLflow:**
+
+Start the MLflow dashboard in a separate terminal:
+
+```bash
+mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
+Open the following URL in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+Select the `Student-Writing-Score-Prediction` experiment to compare model configurations and performance metrics.
 
 ## 7. View experiments in MLflow
 After training, run:
